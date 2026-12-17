@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <H1>Metodo GET con cors</H1>
+    <hr>
+    <div id="contenido"></div>
+    <script>
+        const contenido=document.getElementById('contenido');
+        // URL de una API pública de ejemplo que permite CORS
+        const url = 'https://jsonplaceholder.typicode.com/posts/1';
+
+        // Configuración de la solicitud con `mode: 'cors'`
+        //`para permitir solicitudes entre diferentes orígenes
+
+        /*  para saber si un servidor permite CORS, debemos revisar sus cabeceras de respuesta HTTP
+        Access-Control-Allow-Origin: *,
+        Access-Control-Allow-Methods: GET, POST, PUT, DELETE
+        Access-Control-Allow-Headers: Content-Type
+        para ello podemos usar herramientas como las DevTools del navegador en la pestaña de red (Network)
+        o bien el comando curl en la terminal:
+        curl -H "Origin: http://localhost:5500" -I https://jsonplaceholder.typicode.com/posts/1
+        */
+
+        fetch(url, {
+        method: 'GET',
+        mode: 'cors', // Especificamos que queremos una solicitud con CORS
+        headers: {
+            'Accept': 'application/json'
+        }
+        })
+        .then(response => {
+            // Verificamos si la respuesta fue exitosa
+            if (!response.ok) {
+            throw new Error('Network response was not ok');
+            }
+            // Convertimos la respuesta a JSON
+            return response.json();
+        })
+        .then(data => {
+            // Mostramos los datos en la consola
+            console.log('Datos obtenidos:', data);
+            contenido.innerHTML=`<h2>Datos del Post ID 1:</h2><p>-<strong> ID:</strong> ${data.id} <br>- <strong>Title:</strong> ${data.title} <br>- <strong>Body:</strong> ${data.body}</p>`;
+
+        })
+        .catch(error => {
+            // Manejamos cualquier error
+            console.error('Hubo un problema con la solicitud fetch:', error);
+        });
+
+    </script>
+    
+</body>
+</html>

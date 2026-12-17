@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metodp PATCH</title>
+</head>
+<body>
+    <H1>Metodo PATCH</H1>
+    <h3>Modifico parcialmente un post con el metodo PATCH</h3>
+    <hr>
+    <div id="contenido"></div>
+    
+    <script>
+        const contenido=document.getElementById('contenido');
+        //Primeros vempsos los datos actuales del post con id 1
+        const urlGet = 'https://jsonplaceholder.typicode.com/posts/1';
+        //traemos datos de la API
+        fetch(urlGet)
+        .then(respuesta => respuesta.json())
+        .then(data => {
+            console.log(data);
+            contenido.innerHTML=`<h2>Datos del Post ID 1:</h2><p>-<strong> 
+                ID:</strong> ${data.id} <br>
+                - <strong>Title:</strong> ${data.title} <br>
+                - <strong>Body:</strong> ${data.body}</p>`;
+        })
+
+
+        // URL de una API pública de ejemplo para pruebas con PATCH
+        const url="https://jsonplaceholder.typicode.com/posts/1";
+
+        //Ahora vamos a actulizar el post con id 1 usando el metodo PATCH
+        const dataPatch={
+            title: 'Post Actualizado con PATCH',
+        };
+        fetch(url,{
+            method:'PATCH', //Especificamos el metodo PATCH
+            headers:{
+                'Content-Type':'application/json' //Indicamos que el contenido es JSON
+            },
+            body:JSON.stringify(dataPatch) //Convertimos los datos a una cadena JSON
+        })
+        .then(response=>{
+            //Verificamos si la respuesta fue exitosa
+            if(!response.ok){
+                throw new Error('Network response was not ok');
+            }
+            //Convertimos la respuesta a JSON
+            return response.json();
+        })
+        .then(data=>{
+            //Mostramos la respuesta del servidor en la consola
+            console.log('Respuesta del servidor PATCH:',data);
+            contenido.innerHTML+=`<p><p><h2>Respuesta del servidor PATCH:</h2><p>
+                - <strong>ID:</strong> ${data.id} <br>
+                - <strong>Title:</strong> ${data.title} <br>
+                - <strong>Body:</strong> ${data.body} <br>
+                </p>`;
+        })  
+    </script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+         const GITHUB_TOKEN = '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';
+
+        // Endpoint de la API de GitHub
+        const url = 'https://api.github.com/user';
+
+        // Petición con cabecera de autorización
+        fetch(url, {
+        method: 'GET',
+        headers: {
+            'Authorization': `Bearer ${GITHUB_TOKEN}`,
+            'Accept': 'application/vnd.github+json'
+        }
+        })
+        .then(response => {
+            if (!response.ok) {
+            throw new Error(`Error ${response.status}: ${response.statusText}`);
+            }
+            return response.json();
+        })
+        .then(data => {
+            console.log('Información del usuario:', data);
+        })
+        .catch(error => {
+            console.error('Error en la solicitud:', error);
+        });
+
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usando PUT</title>
+</head>
+<body>
+    <H1>Metodo PUT</H1>
+    <h3>Modofico un post entero con el metodo PUT</h3>
+    <hr>
+    <div id="contenido"></div>
+    
+    <script>
+        const contenido=document.getElementById('contenido');
+        // URL de una API pública de ejemplo para pruebas con PUT
+        const url="https://jsonplaceholder.typicode.com/posts/1";
+
+        //Ahora vamos a actulizar el post con id 1 usando el metodo PUT
+        const dataPut={
+            id: 1,
+            title: 'Post Actualizado con PUT',
+            body: 'Este es el contenido actualizado del post',
+        };
+        fetch(url,{
+            method:'PUT', //Especificamos el metodo PUT
+            headers:{
+                'Content-Type':'application/json' //Indicamos que el contenido es JSON
+            },
+            body:JSON.stringify(dataPut) //Convertimos los datos a una cadena JSON
+        })
+        .then(response=>{
+            //Verificamos si la respuesta fue exitosa
+            if(!response.ok){
+                throw new Error('Network response was not ok');
+            }
+            //Convertimos la respuesta a JSON
+            return response.json();
+        })
+        .then(data=>{
+            //Mostramos la respuesta del servidor en la consola
+            console.log('Respuesta del servidor PUT:',data);
+            contenido.innerHTML=`<h2>Respuesta del servidor PUT:</h2><p>ID: ${data.id} <br>
+                - Title: ${data.title} <br>
+                - Body: ${data.body} <br>
+                </p>`;
+        })  
+
+    </script>
+
+
+</body>
+</html>

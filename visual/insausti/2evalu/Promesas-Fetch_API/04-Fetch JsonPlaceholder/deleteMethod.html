@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metodo DELETE</title>
+</head>
+<body>
+    <H1>Metodo DELETE</H1>
+    <h3>Borro el post con id=1 con el metodo DELETE</h3>
+    <hr>
+    <div id="contenido"></div>
+    <script>
+        const contenido=document.getElementById('contenido');
+        // URL de una API pública de ejemplo para pruebas con DELETE
+        const url="https://jsonplaceholder.typicode.com/posts/1";
+
+        //Usamos fetch con el metodo DELETE
+        fetch(url,{
+            method:'DELETE' //Especificamos el metodo DELETE
+        })
+        .then(response=>{
+            //Verificamos si la respuesta fue exitosa
+            if(!response.ok){
+                throw new Error('Network response was not ok');
+            }
+            //Convertimos la respuesta a JSON
+            return response.json();
+        })
+        .then(data=>{
+            //Mostramos la respuesta del servidor en la consola
+            console.log('Respuesta del servidor DELETE:',data);
+            contenido.innerHTML=`<h2>Respuesta del servidor DELETE:</h2><p>El post ha sido eliminado correctamente.</p>`;
+        })
+        .catch(error=>{
+            //Manejamos cualquier error
+            console.error('There was a problem with the fetch operation:',error);
+        }); 
+    </script>
+</body>
+</html>
